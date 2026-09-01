@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficha de Personagem - 3D&T</title>
+    <style>
+        :root {
+            --primary-dark: #0a2540;
+            --primary-blue: #1b4965;
+            --accent-blue: #2d6a9f;
+            --light-blue: #ebf4fa;
+            --border-blue: #88b3d6;
+            --white: #ffffff;
+            --text-dark: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #dbe4ec;
+            color: var(--text-dark);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .sheet-page {
+            width: 100%;
+            max-width: 860px;
+            background: var(--white);
+            border: 3px solid var(--primary-dark);
+            padding: 20px;
+            box-shadow: 0 8px 24px rgba(10, 37, 64, 0.15);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Banner de Título */
+        .sheet-header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-blue));
+            color: var(--white);
+            padding: 10px 15px;
+            border-radius: 4px;
+            text-align: center;
+            border-bottom: 4px solid var(--border-blue);
+        }
+
+        .sheet-header h2 {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #bae6fd;
+        }
+
+        .sheet-header h1 {
+            font-size: 1.8rem;
+            letter-spacing: 3px;
+            font-weight: 900;
+        }
+
+        /* Identificação / Cabeçalho */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 10px;
+            background: var(--light-blue);
+            padding: 12px;
+            border: 1px solid var(--border-blue);
+            border-radius: 4px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        .form-group input, .form-group textarea {
+            border: 1px solid var(--border-blue);
+            background: var(--white);
+            padding: 6px 8px;
+            font-size: 0.9rem;
+            border-radius: 3px;
+            color: var(--text-dark);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 2px rgba(45, 106, 159, 0.2);
+        }
+
+        /* Cabeçalho de Seção */
+        .section-title {
+            background: var(--primary-blue);
+            color: var(--white);
+            font-size: 0.95rem;
+            font-weight: bold;
+            padding: 4px 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 3px 3px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-box {
+            border: 1px solid var(--border-blue);
+            border-radius: 4px;
+            overflow: hidden;
+            background: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .section-content {
+            padding: 10px;
+        }
+
+        /* Layout em Colunas */
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 15px;
+        }
+
+        .equal-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        /* Atributos Principais */
+        .attr-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--light-blue);
+            margin-bottom: 6px;
+            padding: 6px 10px;
+            border-left: 4px solid var(--accent-blue);
+            border-radius: 3px;
+        }
+
+        .attr-name {
+            font-weight: 800;
+            color: var(--primary-dark);
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+
+        .attr-inputs {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .attr-inputs input {
+            width: 45px;
+            text-align: center;
+            padding: 4px;
+            font-weight: bold;
+            border: 1px solid var(--border-blue);
+            border-radius: 3px;
+        }
+
+        .attr-inputs span {
+            font-weight: bold;
+            color: var(--accent-blue);
+        }
+
+        /* Fórmulas e Combate */
+        .formula-item {
+            background: var(--light-blue);
+            border-left: 4px solid var(--primary-dark);
+            padding: 8px;
+            margin-bottom: 8px;
+            border-radius: 3px;
+            font-size: 0.85rem;
+        }
+
+        .formula-title {
+            font-weight: bold;
+            color: var(--primary-blue);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .formula-calc {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .formula-calc input {
+            width: 45px;
+            text-align: center;
+            padding: 3px;
+            border: 1px solid var(--border-blue);
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        .formula-calc input.total {
+            width: 55px;
+            background: #d0e7f9;
+            border-color: var(--accent-blue);
+            color: var(--primary-dark);
+        }
+
+        /* Textareas */
+        textarea {
+            width: 100%;
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .page-badge {
+            font-size: 0.75rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+
+        @media (max-width: 768px) {
+            .two-columns, .equal-columns, .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+            }
+            .sheet-page {
+                box-shadow: none;
+                page-break-after: always;
+                border: 2px solid var(--primary-dark);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sheet-page">
+        <header class="sheet-header">
+            <h2>3D&T • Defensores de Tóquio</h2>
+            <h1>FICHA DE PERSONAGEM</h1>
+        </header>
+
+        <div class="info-grid">
+            <div class="form-group">
+                <label>Nome do Personagem</label>
+                <input type="text" placeholder="Nome">
+            </div>
+            <div class="form-group">
+                <label>Raça</label>
+                <input type="text" placeholder="Raça">
+            </div>
+            <div class="form-group">
+                <label>Classe</label>
+                <input type="text" placeholder="Classe">
+            </div>
+            <div class="form-group">
+                <label>Nível</label>
+                <input type="number" placeholder="1">
+            </div>
+            <div class="form-group">
+                <label>Pontos de Experiência (XP)</label>
+                <input type="number" placeholder="0">
+            </div>
+            <div class="form-group">
+                <label>Pontos de Atributos</label>
+                <input type="number" placeholder="0">
+            </div>
+        </div>
+
+        <div class="two-columns">
+            <div>
+                <div class="section-box">
+                    <div class="section-title">
+                        <span>Características</span>
+                        <span class="page-badge">Base + Bônus</span>
+                    </div>
+                    <div class="section-content">
+                        <div class="attr-row">
+                            <span class="attr-name">FORÇA (F)</span>
+                            <div class="attr-inputs">
+                                <input type="number" placeholder="0">
+                                <span>+</span>
+                                <input type="number" placeholder="0">
+                            </div>
+                        </div>
+                        <div class="attr-row">
+                            <span class="attr-name">HABILIDADE (H)</span>
+                            <div class="attr-inputs">
+                                <input type="number" placeholder="0">
+                                <span>+</span>
+                                <input type="number" placeholder="0">
+                            </div>
+                        </div>
+                        <div class="attr-row">
+                            <span class="attr-name">RESISTÊNCIA (R)</span>
+                            <div class="attr-inputs">
+                                <input type="number" placeholder="0">
+                                <span>+</span>
+                                <input type="number" placeholder="0">
+                            </div>
+                        </div>
+                        <div class="attr-row">
+                            <span class="attr-name">ARMADURA (A)</span>
+                            <div class="attr-inputs">
+                                <input type="number" placeholder="0">
+                                <span>+</span>
+                                <input type="number" placeholder="0">
+                            </div>
+                        </div>
+                        <div class="attr-row">
+                            <span class="attr-name">PODER DE FOGO (PdF)</span>
+                            <div class="attr-inputs">
+                                <input type="number" placeholder="0">
+                                <span>+</span>
+                                <input type="number" placeholder="0">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-box">
+                    <div class="section-title">
+                        <span>Recursos Vitais</span>
+                    </div>
+                    <div class="section-content">
+                        <div class="attr-row">
+                            <span class="attr-name">PONTOS DE VIDA (PV)</span>
+                            <div class="attr-inputs">
+                                <input type="number" placeholder="Base" title="Base">
+                                <span>+</span>
+                                <input type="number" placeholder="Bônus" title="Bônus">
+                                <span>=</span>
+                                <input type="text" class="total" placeholder="Atual / Total">
+                            </div>
+                        </div>
+                        <div class="attr-row">
+                            <span class="attr-name">PONTOS DE MAGIA (PM)</span>
+                            <div class="attr-inputs">
+                                <input type="number" placeholder="Base" title="Base">
+                                <span>+</span>
+                                <input type="number" placeholder="Bônus" title="Bônus">
+                                <span>=</span>
+                                <input type="text" class="total" placeholder="Atual / Total">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="section-box">
+                    <div class="section-title">
+                        <span>Combate & Ações</span>
+                    </div>
+                    <div class="section-content">
+                        <div class="formula-item">
+                            <span class="formula-title">Força de Ataque (FA)</span>
+                            <div class="formula-calc">
+                                ( <input type="number" placeholder="F/PdF">
+                                + <input type="number" placeholder="H">
+                                + <input type="number" placeholder="Bônus"> )
+                                + 1d6 =
+                                <input type="number" class="total" placeholder="FA">
+                            </div>
+                        </div>
+
+                        <div class="formula-item">
+                            <span class="formula-title">Força de Defesa (FD)</span>
+                            <div class="formula-calc">
+                                <input type="number" placeholder="A">
+                                + <input type="number" placeholder="H">
+                                + <input type="number" placeholder="Bônus">
+                                + 1d6 =
+                                <input type="number" class="total" placeholder="FD">
+                            </div>
+                        </div>
+
+                        <div class="formula-item">
+                            <span class="formula-title">Esquiva</span>
+                            <div class="formula-calc">
+                                <input type="number" placeholder="H">
+                                + 1d6
+                                + <input type="number" placeholder="Bônus"> =
+                                <input type="number" class="total" placeholder="Total">
+                            </div>
+                        </div>
+
+                        <div class="formula-item">
+                            <span class="formula-title">Iniciativa</span>
+                            <div class="formula-calc">
+                                <input type="number" placeholder="H">
+                                + <input type="number" placeholder="Bônus"> =
+                                <input type="number" class="total" placeholder="Total">
+                            </div>
+                        </div>
+
+                        <div class="formula-item">
+                            <span class="formula-title">Movimento</span>
+                            <div class="formula-calc">
+                                <input type="number" placeholder="Racial">
+                                + <input type="number" placeholder="H">
+                                + <input type="number" placeholder="Bônus"> =
+                                <input type="number" class="total" placeholder="m">
+                            </div>
+                        </div>
+
+                        <div class="formula-item">
+                            <span class="formula-title">Limite de Pontos de Magia (LMT)</span>
+                            <div class="formula-calc">
+                                <input type="number" placeholder="LMT Base">
+                                + <input type="number" placeholder="R">
+                                + <input type="number" placeholder="Bônus"> =
+                                <input type="number" class="total" placeholder="PM">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-box">
+            <div class="section-title">
+                <span>Características Raciais</span>
+            </div>
+            <div class="section-content">
+                <textarea rows="3" placeholder="Descreva as habilidades, peculiaridades e bônus da sua raça..."></textarea>
+            </div>
+        </div>
+    </div>
+
+    <div class="sheet-page">
+        <header class="sheet-header">
+            <h2>3D&T • Defensores de Tóquio</h2>
+            <h1>PÁGINA 2 — AVENTUREIRO</h1>
+        </header>
+
+        <div class="equal-columns">
+            <div>
+                <div class="section-box">
+                    <div class="section-title">
+                        <span>Vantagens</span>
+                    </div>
+                    <div class="section-content">
+                        <textarea rows="6" placeholder="Liste suas vantagens e custos em pontos..."></textarea>
+                    </div>
+                </div>
+
+                <div class="section-box">
+                    <div class="section-title">
+                        <span>Desvantagens</span>
+                    </div>
+                    <div class="section-content">
+                        <textarea rows="6" placeholder="Liste suas desvantagens..."></textarea>
+                    </div>
+                </div>
+
+                <div class="section-box">
+                    <div class="section-title">
+                        <span>Perícias</span>
+                    </div>
+                    <div class="section-content">
+                        <textarea rows="4" placeholder="Perícias completas ou especializações..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="section-box">
+                    <div class="section-title">
+                        <span>Habilidades de Classe</span>
+                    </div>
+                    <div class="section-content">
+                        <textarea rows="4" placeholder="Poderes de kit, classe ou prestígio..."></textarea>
+                    </div>
+                </div>
+
+                <div class="section-box">
+                    <div class="section-title">
+                        <span>Ataques & Tipos de Dano</span>
+                    </div>
+                    <div class="section-content">
+                        <textarea rows="4" placeholder="Tipos de dano (Fogo, Corte, Perfuração...), manobras..."></textarea>
+                    </div>
+                </div>
+
+                <div class="section-box">
+                    <div class="section-title">
+                        <span>Magias Conhecidas</span>
+                    </div>
+                    <div class="section-content">
+                        <textarea rows="6" placeholder="Nome da magia, custo em PM, alcance e efeito..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="equal-columns">
+            <div class="section-box">
+                <div class="section-title">
+                    <span>Equipamentos & Itens</span>
+                </div>
+                <div class="section-content">
+                    <textarea rows="4" placeholder="Itens carregados, armas, artefatos..."></textarea>
+                </div>
+            </div>
+
+            <div>
+                <div class="section-box">
+                    <div class="section-title">
+                        <span>Dinheiro / Riqueza</span>
+                    </div>
+                    <div class="section-content">
+                        <input type="text" placeholder="Ex: 150 Tibares / Moedas de Ouro" style="width: 100%; padding: 6px; border: 1px solid var(--border-blue); border-radius: 3px;">
+                    </div>
+                </div>
+
+                <div class="section-box">
+                    <div class="section-title">
+                        <span>Condições / Status</span>
+                    </div>
+                    <div class="section-content">
+                        <input type="text" placeholder="Ex: Envenenado, Cego, Inspirado..." style="width: 100%; padding: 6px; border: 1px solid var(--border-blue); border-radius: 3px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="equal-columns">
+            <div class="section-box">
+                <div class="section-title">
+                    <span>História & Antecedentes</span>
+                </div>
+                <div class="section-content">
+                    <textarea rows="4" placeholder="Origem do personagem, motivações e objetivos..."></textarea>
+                </div>
+            </div>
+
+            <div class="section-box">
+                <div class="section-title">
+                    <span>Anotações Gerais</span>
+                </div>
+                <div class="section-content">
+                    <textarea rows="4" placeholder="Notas de campanha, nomes de NPCs, pistas..."></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
